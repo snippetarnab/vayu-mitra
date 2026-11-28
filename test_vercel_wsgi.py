@@ -2,7 +2,8 @@ import io
 import json
 import os
 import unittest
-from unittest.mock import patch
+from types import SimpleNamespace
+from unittest.mock import Mock, patch
 
 import api.index as api_handler
 
@@ -11,10 +12,10 @@ class VercelWsgiTests(unittest.TestCase):
     def test_health_route_returns_json_with_cors_headers(self):
         response = {}
         environ = {
-            "PATH_INFO": "/api/health",
+            "PATH_INFO": "/api/index.py",
+            "QUERY_STRING": "_endpoint=health",
             "REQUEST_METHOD": "GET",
             "wsgi.input": io.BytesIO(),
-            "HTTP_X_MATCHED_PATH": "/api/health",
         }
 
         with patch.object(api_handler, "_load_backend", side_effect=AssertionError):
@@ -30,6 +31,45 @@ class VercelWsgiTests(unittest.TestCase):
         self.assertEqual(response["status"], "200 OK")
         self.assertEqual(json.loads(body)["status"], "online")
         self.assertEqual(response["headers"]["Access-Control-Allow-Origin"], "*")
+
+    def test_rewritten_air_quality_route_preserves_location_query(self):
+        response = {}
+        payload = {
+            "status": "success",
+            "aqi": {"aqi": 55},
+            "weather": {"temperature": "28°C"},
+        }
+        backend = SimpleNamespace(
+            clean_city_name=Mock(return_value="Anand VihHladia"),
+            parse_coordinates=Mock(return_value=(28.65, 77.3)),
+            get_live_or_fallback_air_data=Mock(return_value=payload),
+        )
+        environ = {
+            "PATH_INFO": "/api/index.py",
+            "QUERY_STRING": "_endpoint=air-quality&radius=12000&city=Anand%20VihHladia",
+            "REQUEST_METHOD": "GET",
+            "wsgi.input": io.BytesIO(),
+        }
+
+        with patch.object(api_handler, "_load_backend", return_value=backend):
+            body = b"".join(
+                api_handler.application(
+                    environ,
+                    lambda status, headers: response.update(
+                        status=status, headers=dict(headers)
+                    ),
+                )
+            )
+
+        self.assertEqual(response["status"], "200 OK")
+        self.assertEqual(json.loads(body), payload)
+        backend.get_live_or_fallback_air_data.assert_called_once_with(
+            28.65,
+            77.3,
+            radius=12000,
+            preferred_station=None,
+            custom_city="Anand VihHladia",
+        )
 
     def test_weather_is_fetched_when_aqi_comes_from_waqi(self):
         backend = api_handler._load_backend()
@@ -73,11 +113,10 @@ class VercelWsgiTests(unittest.TestCase):
     def test_backend_import_failure_is_returned_as_json(self):
         response = {}
         environ = {
-            "PATH_INFO": "/api/air-quality",
-            "QUERY_STRING": "city=Kolkata",
+            "PATH_INFO": "/api/index.py",
+            "QUERY_STRING": "_endpoint=air-quality&city=Kolkata",
             "REQUEST_METHOD": "GET",
             "wsgi.input": io.BytesIO(),
-            "HTTP_X_MATCHED_PATH": "/api/air-quality",
         }
 
         with patch.object(
