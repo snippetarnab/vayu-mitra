@@ -15,6 +15,7 @@ import json
 import time
 import math
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 import requests
 
@@ -1100,20 +1101,16 @@ def get_live_or_fallback_air_data(lat, lon, radius=12000, preferred_station=None
 
     if custom_city:
         target_city = clean_city_name(custom_city)
-        # Try dynamic geocoding for any city
-        geo_res = om_client.geocode(target_city)
-        if geo_res:
-            lat = geo_res.get("latitude", lat)
-            lon = geo_res.get("longitude", lon)
-            target_city = geo_res.get("name", target_city)
-            resolved_state = geo_res.get("admin1", "India")
+        cleaned_lower = target_city.lower()
+        if cleaned_lower in KNOWN_LOCATIONS:
+            lat, lon, target_city, resolved_state = KNOWN_LOCATIONS[cleaned_lower]
         else:
-            cleaned_lower = target_city.lower()
-            if cleaned_lower in KNOWN_LOCATIONS:
-                lat = KNOWN_LOCATIONS[cleaned_lower][0]
-                lon = KNOWN_LOCATIONS[cleaned_lower][1]
-                target_city = KNOWN_LOCATIONS[cleaned_lower][2]
-                resolved_state = KNOWN_LOCATIONS[cleaned_lower][3]
+            geo_res = om_client.geocode(target_city)
+            if geo_res:
+                lat = geo_res.get("latitude", lat)
+                lon = geo_res.get("longitude", lon)
+                target_city = geo_res.get("name", target_city)
+                resolved_state = geo_res.get("admin1", "India")
     elif preferred_station and preferred_station in STRATEGIC_STATIONS:
         st = STRATEGIC_STATIONS[preferred_station]
         target_city = clean_city_name(st.get("city", "Delhi"))
@@ -1195,10 +1192,20 @@ def get_live_or_fallback_air_data(lat, lon, radius=12000, preferred_station=None
                     o3 = pols["o3"] if pols["o3"] is not None else o3
                     last_updated = selected_st.get("last_update") or "Live"
 
-    # --- ATTEMPT 3: Open-Meteo Air Quality & Weather API (100% Free, Zero-Key Default) ---
+    # Fetch weather independently, and overlap it with Open-Meteo air data when needed.
+    om_air = None
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        weather_future = executor.submit(om_client.fetch_live_weather, lat, lon)
+        air_future = None
+        if not is_live:
+            air_future = executor.submit(om_client.fetch_live_air_quality, lat, lon)
+
+        om_wx = weather_future.result()
+        if air_future:
+            om_air = air_future.result()
+
+    # --- ATTEMPT 3: Open-Meteo Air Quality API (100% Free, Zero-Key Default) ---
     if not is_live:
-        om_air = om_client.fetch_live_air_quality(lat, lon)
-        om_wx = om_client.fetch_live_weather(lat, lon)
         if om_air and "current" in om_air:
             cur = om_air["current"]
             live_pm25 = cur.get("pm2_5")
@@ -1215,14 +1222,14 @@ def get_live_or_fallback_air_data(lat, lon, radius=12000, preferred_station=None
                     o3 = round(cur.get("ozone"), 1)
                 last_updated = cur.get("time", "Just now")
 
-                if om_wx and "current" in om_wx:
-                    c_wx = om_wx["current"]
-                    if c_wx.get("temperature_2m") is not None:
-                        weather_temp = f"{c_wx.get('temperature_2m')}°C"
-                    if c_wx.get("relative_humidity_2m") is not None:
-                        weather_humidity = f"{c_wx.get('relative_humidity_2m')}%"
-                    if c_wx.get("wind_speed_10m") is not None:
-                        weather_wind = f"{c_wx.get('wind_speed_10m')} km/h"
+    if om_wx and "current" in om_wx:
+        c_wx = om_wx["current"]
+        if c_wx.get("temperature_2m") is not None:
+            weather_temp = f"{c_wx.get('temperature_2m')}°C"
+        if c_wx.get("relative_humidity_2m") is not None:
+            weather_humidity = f"{c_wx.get('relative_humidity_2m')}%"
+        if c_wx.get("wind_speed_10m") is not None:
+            weather_wind = f"{c_wx.get('wind_speed_10m')} km/h"
 
     # 4. Calculate Final CPCB AQI and Advisory
     aqi_data = calculate_cpcb_aqi(pm25, pm10)

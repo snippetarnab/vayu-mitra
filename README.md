@@ -62,7 +62,7 @@ flowchart TD
 
 1. **Input Parsing & Geocoding**:
    - The user inputs a city name (e.g., `Gangtok`) or coordinates (`28.6508, 77.3152`).
-   - City names are normalized (cleaning station suffixes and typos) and geocoded via Open-Meteo Geocoding / internal Indian coordinates database.
+   - City names are normalized; known Indian cities use the local coordinates database first, and other locations are geocoded via Open-Meteo.
 
 2. **Step 1: Check WAQI Ground Sensors**:
    - If `WAQI_TOKEN` is present in `.env`, the backend queries the WAQI feed for the city or GPS radius.
@@ -73,6 +73,7 @@ flowchart TD
 
 4. **Step 3: Open-Meteo Live Engine (Default — Zero API Key)**:
    - If neither token is provided (or if government sensors are offline / have no station for that town/hill station), the backend queries **Open-Meteo Air Quality & Weather API**.
+   - Weather is fetched independently of the AQI provider; Open-Meteo air and weather requests run in parallel when both are needed.
    - Provides live PM2.5, PM10, NO₂, Ozone, SO₂, CO, plus ambient temperature, humidity, and wind speed.
    - **Cost:** 100% Free, no signup or key required.
 
