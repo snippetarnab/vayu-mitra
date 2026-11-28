@@ -40,7 +40,7 @@ class handler(BaseHTTPRequestHandler):
         """
         Determines the requested API route across Vercel URL rewrites and proxies.
         """
-        # 1. From rewrite destination query (?_endpoint=...)
+        # 1. From rewrite destination query (?_endpoint=...) if present
         if "_endpoint" in query:
             return query["_endpoint"][0].strip("/")
         
@@ -52,7 +52,15 @@ class handler(BaseHTTPRequestHandler):
                 return parsed_m[4:]
             return parsed_m
 
-        # 3. From standard request path
+        # 3. From Vercel forwarded URI header
+        forwarded_header = self.headers.get("x-forwarded-uri", "")
+        if forwarded_header:
+            parsed_f = urllib.parse.urlparse(forwarded_header).path.strip("/")
+            if parsed_f.startswith("api/"):
+                return parsed_f[4:]
+            return parsed_f
+
+        # 4. From standard request path
         parsed_p = urllib.parse.urlparse(self.path).path.strip("/")
         if parsed_p.startswith("api/"):
             return parsed_p[4:]
@@ -62,6 +70,13 @@ class handler(BaseHTTPRequestHandler):
         try:
             parsed = urllib.parse.urlparse(self.path)
             query = urllib.parse.parse_qs(parsed.query)
+            
+            # Fallback for query extraction from x-forwarded-uri
+            if not query and "x-forwarded-uri" in self.headers:
+                f_uri = self.headers.get("x-forwarded-uri", "")
+                if "?" in f_uri:
+                    query = urllib.parse.parse_qs(f_uri.split("?", 1)[1])
+
             route = self._resolve_route(query)
 
             # Route: air-quality
