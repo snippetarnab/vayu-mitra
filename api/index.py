@@ -1,8 +1,11 @@
 import os
 import sys
 import json
+import io
 import urllib.parse
 import traceback
+from email.message import Message
+from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler
 
 # Add current directory (api/) and root directory to sys.path
@@ -286,3 +289,63 @@ class handler(BaseHTTPRequestHandler):
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.end_headers()
         self.wfile.write(json.dumps(data, indent=2, ensure_ascii=False).encode("utf-8"))
+
+
+def application(environ, start_response):
+    """WSGI entrypoint used by Vercel's Python runtime."""
+    request = handler.__new__(handler)
+    request.headers = Message()
+    for key, value in environ.items():
+        if key.startswith("HTTP_"):
+            request.headers[key[5:].replace("_", "-")] = value
+    if environ.get("CONTENT_TYPE"):
+        request.headers["Content-Type"] = environ["CONTENT_TYPE"]
+    content_length = int(environ.get("CONTENT_LENGTH") or "0")
+    if content_length:
+        request.headers["Content-Length"] = str(content_length)
+    request.path = environ.get("PATH_INFO", "/")
+    query_string = environ.get("QUERY_STRING", "")
+    if query_string:
+        request.path += "?" + query_string
+    request.command = environ.get("REQUEST_METHOD", "GET").upper()
+    request.rfile = io.BytesIO(
+        environ.get("wsgi.input", io.BytesIO()).read(content_length)
+    )
+    request.wfile = io.BytesIO()
+
+    response_status = [200]
+    response_headers = []
+
+    def send_response(status, message=None):
+        response_status[0] = status
+
+    def send_header(name, value):
+        response_headers.append((name, value))
+
+    request.send_response = send_response
+    request.send_header = send_header
+    request.end_headers = lambda: None
+
+    if request.command == "GET":
+        request.do_GET()
+    elif request.command == "POST":
+        request.do_POST()
+    elif request.command == "OPTIONS":
+        request.do_OPTIONS()
+    else:
+        response_status[0] = 405
+        request.wfile.write(b'{"error":"Method not allowed"}')
+
+    body = request.wfile.getvalue()
+    response_headers.extend([
+        ("Access-Control-Allow-Origin", "*"),
+        ("Access-Control-Allow-Methods", "GET, POST, OPTIONS"),
+        ("Access-Control-Allow-Headers", "Content-Type, api-key, Authorization"),
+        ("Content-Length", str(len(body))),
+    ])
+    status_code = response_status[0]
+    start_response(
+        f"{status_code} {HTTPStatus(status_code).phrase}",
+        response_headers,
+    )
+    return [body]
