@@ -1,0 +1,20 @@
+# Secrets and local environments
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+
+# Large test archives and zips
+*.zip
+
+# Git and OS metadata
+.git/
+.gitignore
+.DS_Store
+Thumbs.db

@@ -1,0 +1,1743 @@
+<!doctype html>
+<html class="h-full bg-[#FAF7F2] text-[#1F242E]" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+      name="viewport"
+    />
+    <title>
+      VayuMitra — Indian Cyber-Folk Atmospheric Protection & Clean Air Mission
+    </title>
+    <meta
+      content="VayuMitra - Indian Cyber-Folk Atmospheric Health Intelligence &amp; Clean Air Command"
+      name="description"
+    />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&amp;family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&amp;family=Space+Grotesk:wght@500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Cinzel:wght@600;700;800&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              surface: "#FAF7F2",
+              "surface-dim": "#F2ECE1",
+              "surface-card": "#FFFFFF",
+              "surface-card-subtle": "#FCFBF9",
+              "surface-container": "#F5F0E6",
+              "surface-container-high": "#ECE6D8",
+              primary: "#C85A32" /* Deep Terracotta */,
+              "primary-light": "#FFF2EC",
+              "primary-container": "#F5D4C7",
+              secondary: "#1A6B6E" /* Peacock Teal */,
+              "secondary-light": "#E9F5F5",
+              "secondary-container": "#BFE4E5",
+              tertiary: "#D67D1E" /* Marigold Saffron */,
+              "tertiary-light": "#FEF7EC",
+              charcoal: "#1F242E",
+              "charcoal-muted": "#525866",
+              "charcoal-subtle": "#717886",
+              "border-warm": "#E7E2D8",
+              "border-warm-dark": "#D5CEBF",
+            },
+            fontFamily: {
+              sans: ["Plus Jakarta Sans", "sans-serif"],
+              display: ["Playfair Display", "serif"],
+              heading: ["Space Grotesk", "sans-serif"],
+              mono: ["JetBrains Mono", "monospace"],
+              heritage: ["Cinzel", "serif"],
+            },
+            boxShadow: {
+              "folk-sm":
+                "0 1px 3px rgba(31, 36, 46, 0.05), 0 1px 2px rgba(31, 36, 46, 0.03)",
+              "folk-md":
+                "0 4px 14px -2px rgba(31, 36, 46, 0.07), 0 2px 6px -1px rgba(31, 36, 46, 0.04)",
+              "folk-lg":
+                "0 10px 25px -4px rgba(31, 36, 46, 0.08), 0 4px 10px -2px rgba(31, 36, 46, 0.03)",
+              "jharokha-light":
+                "0 12px 32px -6px rgba(200, 90, 50, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9)",
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      @layer base {
+        html,
+        body {
+          background-color: #faf7f2;
+          color: #1f242e;
+          font-family: "Plus Jakarta Sans", sans-serif;
+        }
+      }
+
+      /* Jharokha Arch top flourish styling for light parchment */
+      .jharokha-frame {
+        border-radius: 1.5rem 1.5rem 1rem 1rem;
+        position: relative;
+      }
+      .jharokha-frame::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border-radius: 1.5rem 1.5rem 1rem 1rem;
+        padding: 1px;
+        background: linear-gradient(
+          135deg,
+          rgba(26, 107, 110, 0.4) 0%,
+          rgba(200, 90, 50, 0.35) 50%,
+          rgba(214, 125, 30, 0.3) 100%
+        );
+        -webkit-mask:
+          linear-gradient(#fff 0 0) content-box,
+          linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+      }
+
+      /* Folk ornamental borders */
+      .folk-border-pattern {
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(26, 107, 110, 0.08) 0,
+          rgba(26, 107, 110, 0.08) 8px,
+          transparent 8px,
+          transparent 16px
+        );
+      }
+
+      ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #faf7f2;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #d5cebf;
+        border-radius: 6px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #1a6b6e;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-full bg-[#FAF7F2] text-[#1F242E] antialiased flex flex-col selection:bg-secondary/20 selection:text-secondary"
+  >
+    <!-- TOP RESPONSIVE LIGHT NAVIGATION BAR -->
+    <header
+      class="sticky top-0 inset-x-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-xl border-b border-border-warm shadow-folk-sm"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 py-3 flex items-center justify-between gap-3"
+      >
+        <!-- Brand & Stylized Lotus/Windmark -->
+        <div class="flex items-center gap-3">
+          <div
+            class="relative w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1A6B6E] via-[#2A8E92] to-[#C85A32] p-0.5 shadow-folk-md flex-shrink-0 group"
+          >
+            <div
+              class="w-full h-full bg-[#FCFBF9] rounded-[10px] flex items-center justify-center"
+            >
+              <span
+                class="material-symbols-outlined text-[#1A6B6E] text-[24px] group-hover:rotate-45 transition-transform duration-300"
+                >cyclone</span
+              >
+            </div>
+            <span
+              class="absolute -bottom-1 -right-1 w-3.5 h-3.5 bg-[#C85A32] rounded-full border-2 border-white flex items-center justify-center"
+            >
+              <span
+                class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"
+              ></span>
+            </span>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h1
+                class="font-display font-bold text-[20px] sm:text-[22px] tracking-tight text-[#1F242E] flex items-center gap-1"
+              >
+                Vayu<span class="text-[#1A6B6E] font-heritage tracking-normal"
+                  >Mitra</span
+                >
+              </h1>
+              <span
+                id="navRegionTag"
+                class="hidden sm:inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-[#E9F5F5] text-[#1A6B6E] border border-[#1A6B6E]/30"
+              >
+                v2.4 · NCR
+              </span>
+            </div>
+            <p
+              class="text-[11px] sm:text-[12px] text-charcoal-muted font-medium hidden md:block"
+            >
+              Indian Cyber-Folk Atmospheric Protection &amp; Clean Air Mission
+            </p>
+          </div>
+        </div>
+
+        <!-- Center: Direct Interactive Location & City Search Field -->
+        <div
+          class="flex-1 max-w-sm sm:max-w-md lg:max-w-lg mx-2 flex items-center gap-1.5"
+        >
+          <form
+            id="locationSearchForm"
+            class="relative flex-1 flex items-center"
+          >
+            <span
+              class="material-symbols-outlined absolute left-3 text-[#1A6B6E] text-[20px] pointer-events-none"
+            >
+              location_on
+            </span>
+            <input
+              type="text"
+              id="locationSearchInput"
+              list="stationSuggestions"
+              placeholder="Type any Indian city or station (e.g. Mumbai, Noida, Rohini, Pune)..."
+              value="Anand Vihar, Delhi - DPCC"
+              autocomplete="off"
+              class="w-full bg-[#FFFFFF] hover:bg-[#FCFBF9] text-[#1F242E] placeholder:text-charcoal-subtle text-[12px] sm:text-[13px] font-medium rounded-xl pl-9 pr-14 py-2 border border-border-warm focus:border-secondary focus:ring-1 focus:ring-secondary focus:outline-none transition-colors shadow-sm"
+            />
+            <datalist id="stationSuggestions">
+              <option value="Gangtok, Sikkim"></option>
+              <option value="Anand Vihar, Delhi - DPCC"></option>
+              <option value="Mumbai BKC, Maharashtra"></option>
+              <option value="Bengaluru, Karnataka"></option>
+              <option value="Pune, Maharashtra"></option>
+              <option value="Shimla, Himachal Pradesh"></option>
+              <option value="Darjeeling, West Bengal"></option>
+              <option value="Kolkata Ballygunge, West Bengal"></option>
+              <option value="Sector-62, Noida - UPPCB"></option>
+              <option value="ITO, Delhi - DPCC"></option>
+              <option value="Lodhi Road, Delhi - IMD"></option>
+              <option value="Rohini, Delhi"></option>
+              <option value="Dwarka, Delhi"></option>
+              <option value="Gurugram, Haryana"></option>
+              <option value="Ghaziabad, Uttar Pradesh"></option>
+              <option value="Faridabad, Haryana"></option>
+              <option value="Hyderabad, Telangana"></option>
+              <option value="Chennai, Tamil Nadu"></option>
+              <option value="Patna Muradpur, Bihar"></option>
+              <option value="Lucknow, Uttar Pradesh"></option>
+              <option value="Jaipur, Rajasthan"></option>
+              <option value="Ahmedabad, Gujarat"></option>
+              <option value="Chandigarh"></option>
+              <option value="Varanasi, Uttar Pradesh"></option>
+              <option value="Agra, Uttar Pradesh"></option>
+              <option value="Indore, Madhya Pradesh"></option>
+              <option value="Bhopal, Madhya Pradesh"></option>
+              <option value="Amritsar, Punjab"></option>
+            </datalist>
+            <button
+              type="submit"
+              id="btnSearchLocation"
+              title="Search this location (Enter)"
+              class="absolute right-1.5 px-2.5 py-1 rounded-lg bg-[#1A6B6E] hover:bg-[#155658] active:scale-95 text-white text-[11px] font-bold flex items-center gap-0.5 shadow-sm transition-all cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[14px]">search</span>
+              <span class="hidden sm:inline">Go</span>
+            </button>
+          </form>
+          <button
+            id="btnGps"
+            title="Detect Live Location via GPS"
+            class="p-2 rounded-xl bg-white hover:bg-[#FAF7F2] border border-border-warm text-[#1A6B6E] flex items-center justify-center shadow-sm active:scale-95 transition-all cursor-pointer"
+            aria-label="Use Current GPS Location"
+          >
+            <span class="material-symbols-outlined text-[19px]"
+              >my_location</span
+            >
+          </button>
+        </div>
+
+        <!-- Right: Family Shield Indicator, Emergency Protocol Badge & Scientist Avatar -->
+        <div class="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+          <!-- Family Vulnerability Profile Badge -->
+          <div
+            class="hidden sm:flex items-center gap-2 bg-[#FFFFFF] px-3 py-1.5 rounded-xl border border-border-warm text-left shadow-sm"
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-[#D67D1E] animate-pulse"
+            ></span>
+            <div class="flex flex-col">
+              <span
+                class="text-[10px] font-mono uppercase text-charcoal-subtle leading-none"
+                >Family Shield</span
+              >
+              <span class="text-[12px] font-semibold text-[#1F242E]"
+                >Dadi (72) &amp; Kabir (4)</span
+              >
+            </div>
+          </div>
+
+          <!-- Emergency GRAP Badge -->
+          <div
+            id="grapBadgeContainer"
+            class="hidden lg:flex items-center gap-2 bg-[#FFF2EC] border border-[#C85A32]/40 px-3 py-1.5 rounded-xl"
+          >
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-[#C85A32] animate-ping"
+            ></span>
+            <div class="flex flex-col text-left leading-tight">
+              <span
+                class="text-[10px] uppercase font-mono font-bold tracking-wider text-[#C85A32]"
+                >Emergency Protocol</span
+              >
+              <span class="text-[12px] font-bold text-[#1F242E]"
+                >GRAP Stage-IV Active</span
+              >
+            </div>
+          </div>
+
+          <!-- User Avatar (Scientist Dr. Ananya Sharma) -->
+          <div
+            class="relative group cursor-pointer"
+            id="avatarScientist"
+            title="Dr. Ananya Sharma — Lead Atmospheric Scientist (VayuMitra Sanctuary)"
+          >
+            <div
+              class="w-10 h-10 rounded-full p-[2px] bg-gradient-to-tr from-[#1A6B6E] via-[#D67D1E] to-[#C85A32] shadow-sm"
+            >
+              <img
+                alt="Arnab - Developer "
+                class="w-full h-full rounded-full object-cover bg-white"
+                src="./devimage.jpg"
+              />
+            </div>
+            <div
+              class="absolute -bottom-0.5 -right-0.5 w-3.5 h-3.5 bg-emerald-600 rounded-full border-2 border-white"
+              title="Online Sentinel"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN WRAPPER: FLUID CONTAINER SYSTEM -->
+    <main
+      class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 sm:py-7 space-y-6 lg:space-y-7"
+    >
+      <!-- CULTURAL HERO BANNER SHOWCASE: AUTHENTIC CRISP INDIAN FOLK ARTWORK -->
+      <section
+        class="relative overflow-hidden rounded-2xl lg:rounded-3xl border border-border-warm bg-white shadow-folk-md"
+      >
+        <div
+          class="relative w-full h-48 sm:h-60 md:h-68 lg:h-80 overflow-hidden bg-[#FAF7F2]"
+        >
+          <!-- Vibrant, High-Definition Authentic Folk Artwork -->
+          <img
+            alt="Traditional Indian folk art banner featuring Madhubani, Rajasthani jharokha, and Warli motifs"
+            class="w-full h-full object-cover object-center filter contrast-[1.08] saturate-[1.15] brightness-[1.02] transform transition-transform duration-700 ease-out hover:scale-[1.02]"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUfm3imrMCe3PDy6P49PWpePhdyWDjfbFBmpTZ5eqf1YVlsdJDQFmSk0o2OrJ5oipPbim85W-siTX-eCcFJkyPjthYzIx1T1mIk35bPQVKYgPFDhxazof_lNvwJjyRAp6XZPLM-hukMaHyn5QJUGzo8DFuHFgPKGfADhREhACfWFXt7mEyj6iAullbdgBD-BmsOwXd4hu62F054HhnxQBAFpJz4P6tZnii-LnUd0M"
+            onerror="
+              this.style.display = 'none';
+              document.getElementById('folkFallbackArt').style.display =
+                'block';
+            "
+          />
+
+          <!-- High-resolution SVG Fallback Canvas (renders sharp intricate Indian Folk & Jharokha motifs) -->
+          <div
+            id="folkFallbackArt"
+            class="hidden absolute inset-0 w-full h-full bg-gradient-to-r from-[#1A6B6E] via-[#2A8E92] to-[#C85A32]"
+          >
+            <svg
+              class="w-full h-full opacity-25"
+              viewBox="0 0 800 200"
+              preserveAspectRatio="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <defs>
+                <pattern
+                  id="jharokhaPattern"
+                  width="40"
+                  height="40"
+                  patternUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M20 0 L40 20 L20 40 L0 20 Z"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="1.2"
+                  />
+                  <circle
+                    cx="20"
+                    cy="20"
+                    r="6"
+                    fill="none"
+                    stroke="#FFFFFF"
+                    stroke-width="1"
+                  />
+                  <circle cx="20" cy="20" r="2" fill="#FFFFFF" />
+                </pattern>
+              </defs>
+              <rect width="100%" height="100%" fill="url(#jharokhaPattern)" />
+            </svg>
+          </div>
+
+          <!-- Subtle contrast-enhancing vignette (removes milky white haze while keeping badges legible) -->
+          <div
+            class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-black/15 pointer-events-none"
+          ></div>
+
+          <!-- Floating frosted hero banner pill with crisp typography -->
+          <div class="absolute top-4 left-4 sm:top-6 sm:left-6 z-10">
+            <div
+              class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md border border-[#1A6B6E]/40 text-[#004f52] text-[11px] sm:text-[12px] font-mono font-extrabold shadow-folk-md"
+            >
+              <span class="material-symbols-outlined text-[16px] text-[#1A6B6E]"
+                >nest_eco_leaf</span
+              >
+              <span
+                >VayuMitra • Indian Cyber-Folk Atmospheric Protection &amp;
+                Clean Air Mission</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Banner Content Strip with Micro Meteorological Summary -->
+        <div
+          class="relative z-10 px-5 sm:px-8 pt-2 pb-5 sm:pb-6 flex flex-col md:flex-row md:items-center justify-between gap-5 border-t border-border-warm bg-white"
+        >
+          <div class="space-y-1">
+            <h2
+              id="heroStationTitle"
+              class="text-2xl sm:text-3xl font-display font-bold text-[#1F242E] tracking-tight"
+            >
+              Anand Vihar Atmospheric Command
+            </h2>
+            <p
+              id="heroSummary"
+              class="text-charcoal-muted text-[13px] sm:text-[14px] max-w-2xl leading-relaxed"
+            >
+              Real-time atmospheric telemetry querying multi-source CPCB sensor networks, Open-Meteo Copernicus CAMS, and WAQI ground observatories with live PM2.5 and PM10 metrics.
+            </p>
+          </div>
+
+          <!-- Quick Summary Metrics Pill in Light Card Style -->
+          <div
+            class="flex items-center gap-3 sm:gap-4 flex-wrap bg-[#FCFBF9] p-3 rounded-xl border border-border-warm shadow-sm flex-shrink-0"
+          >
+            <div class="flex flex-col">
+              <span
+                class="text-[10px] font-mono text-charcoal-subtle uppercase font-semibold"
+                >Wind Dynamic</span
+              >
+              <span
+                id="heroWind"
+                class="text-[13px] sm:text-[14px] font-bold text-[#1F242E] flex items-center gap-1"
+              >
+                <span
+                  class="material-symbols-outlined text-[#1A6B6E] text-[16px]"
+                  >air</span
+                >
+                4 km/h Calm
+              </span>
+            </div>
+            <div class="w-px h-8 bg-border-warm"></div>
+            <div class="flex flex-col">
+              <span
+                class="text-[10px] font-mono text-charcoal-subtle uppercase font-semibold"
+                >Thermal State</span
+              >
+              <span
+                id="heroTemp"
+                class="text-[13px] sm:text-[14px] font-bold text-[#D67D1E] flex items-center gap-1"
+              >
+                <span
+                  class="material-symbols-outlined text-[#D67D1E] text-[16px]"
+                  >device_thermostat</span
+                >
+                14°C Inversion
+              </span>
+            </div>
+            <div class="w-px h-8 bg-border-warm"></div>
+            <div class="flex flex-col">
+              <span
+                class="text-[10px] font-mono text-charcoal-subtle uppercase font-semibold"
+                >Advisory Level</span
+              >
+              <span
+                id="heroAdvisoryLevel"
+                class="text-[13px] sm:text-[14px] font-bold text-[#C85A32] flex items-center gap-1"
+              >
+                <span
+                  class="material-symbols-outlined text-[#C85A32] text-[16px]"
+                  >health_and_safety</span
+                >
+                Stage IV Severe
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Quick Alert Ticker Banner -->
+        <div
+          class="px-5 sm:px-8 py-2.5 bg-[#FFF2EC] border-t border-[#C85A32]/20 flex items-center justify-between text-[12px] text-charcoal-muted"
+        >
+          <div class="flex items-center gap-2 overflow-hidden truncate">
+            <span
+              class="w-2.5 h-2.5 rounded-full bg-[#C85A32] flex-shrink-0 animate-ping"
+            ></span>
+            <span
+              class="font-mono text-[#C85A32] font-bold uppercase tracking-wider text-[11px]"
+              >Notice:</span
+            >
+            <span id="heroNotice" class="truncate text-[#1F242E] font-medium"
+              >Low-level temperature boundary trap trapping heavy soot over
+              Yamuna Basin until 11:30 AM IST. Mandatory indoor air scrubbing
+              advised.</span
+            >
+          </div>
+          <span
+            id="heroSyncTime"
+            class="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[#1A6B6E] font-semibold flex-shrink-0 ml-4"
+          >
+            <span class="material-symbols-outlined text-[14px]">sync</span>
+            data.gov.in (CPCB) Synced
+          </span>
+        </div>
+      </section>
+
+      <!-- SECTION 1: HERO DUAL-COLUMN GRID (Left: AQI Gauge in Jharokha Arch, Right: Gemini AI Companion) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- LEFT COLUMN: Live OpenAQ/CPCB Severe AQI with Jharokha Folk Frame (5 cols on lg) -->
+        <div class="lg:col-span-5 flex flex-col">
+          <div
+            class="jharokha-frame bg-white p-6 lg:p-7 shadow-jharokha-light flex-1 flex flex-col justify-between relative overflow-hidden border border-border-warm rounded-2xl lg:rounded-3xl"
+          >
+            <!-- Decorative Madhubani Watermark glyph -->
+            <div
+              class="absolute -right-6 -top-6 w-44 h-44 opacity-10 pointer-events-none text-[#1A6B6E]"
+            >
+              <span class="material-symbols-outlined text-[170px]"
+                >filter_vintage</span
+              >
+            </div>
+
+            <div>
+              <!-- Top Subhead & Live Indicators -->
+              <div
+                class="flex items-center justify-between border-b border-border-warm pb-3 mb-5"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-[#1A6B6E] text-[22px]"
+                    >air</span
+                  >
+                  <h3
+                    class="font-display font-bold text-[#1F242E] text-[18px] tracking-tight"
+                  >
+                    Live Air Quality Index
+                  </h3>
+                </div>
+                <span
+                  id="aqiCategoryBadge"
+                  class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#FFF2EC] text-[#C85A32] border border-[#C85A32]/30"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-[#C85A32] animate-pulse"
+                  ></span>
+                  Severe (CPCB)
+                </span>
+              </div>
+
+              <!-- Central AQI Metric Radial Display -->
+              <div
+                class="flex flex-col sm:flex-row items-center sm:items-start justify-between gap-6 py-2"
+              >
+                <div class="text-center sm:text-left">
+                  <div
+                    class="flex items-baseline justify-center sm:justify-start gap-2"
+                  >
+                    <span
+                      id="aqiNumber"
+                      class="font-display text-[58px] sm:text-[68px] font-extrabold text-[#C85A32] leading-none tracking-tight"
+                    >
+                      384
+                    </span>
+                    <span
+                      class="text-[13px] font-mono text-charcoal-subtle font-semibold"
+                      >/ 500 AQI</span
+                    >
+                  </div>
+                  <div
+                    id="aqiCategoryPill"
+                    class="inline-flex items-center gap-1.5 mt-2 px-3 py-1 rounded-lg bg-[#FFF2EC] border border-[#C85A32]/30 text-[#C85A32]"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >crisis_alert</span
+                    >
+                    <span
+                      id="aqiCategoryTitle"
+                      class="text-[12px] font-bold uppercase tracking-wider"
+                      >Hazardous Smog Cluster</span
+                    >
+                  </div>
+                  <p
+                    id="aqiDescription"
+                    class="text-[12px] text-charcoal-muted mt-2 max-w-xs leading-normal"
+                  >
+                    Dense particulate haze trapped below 150m boundary layer.
+                    Extreme respiratory vulnerability for seniors and infants.
+                  </p>
+                </div>
+
+                <!-- Radial Gauge Visual with Warm Terracotta Gradient -->
+                <div
+                  class="relative w-28 h-28 sm:w-32 sm:h-32 flex-shrink-0 flex items-center justify-center"
+                >
+                  <svg
+                    class="w-full h-full transform -rotate-90 drop-shadow-sm"
+                    viewbox="0 0 36 36"
+                  >
+                    <!-- Background Track -->
+                    <path
+                      class="text-[#ECE6D8]"
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="3.2"
+                    ></path>
+                    <!-- Gradient Progress Bar -->
+                    <path
+                      id="aqiGaugePath"
+                      class="text-[#C85A32] transition-all duration-700"
+                      d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
+                      fill="none"
+                      stroke="url(#terracottaGradient)"
+                      stroke-dasharray="76.8, 100"
+                      stroke-linecap="round"
+                      stroke-width="3.6"
+                    ></path>
+                    <defs>
+                      <lineargradient
+                        id="terracottaGradient"
+                        x1="0%"
+                        x2="100%"
+                        y1="0%"
+                        y2="100%"
+                      >
+                        <stop offset="0%" stop-color="#C85A32"></stop>
+                        <stop offset="100%" stop-color="#E89B3C"></stop>
+                      </lineargradient>
+                    </defs>
+                  </svg>
+                  <div
+                    class="absolute flex flex-col items-center justify-center text-center"
+                  >
+                    <span
+                      id="aqiGaugePct"
+                      class="text-[18px] sm:text-[20px] font-display font-extrabold text-[#1F242E]"
+                      >76.8%</span
+                    >
+                    <span
+                      class="text-[9px] font-mono font-bold uppercase tracking-wider text-[#1A6B6E]"
+                      >Toxicity</span
+                    >
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pollutant Breakdown Grid (PM2.5, PM10, NO2, O3) -->
+              <div class="grid grid-cols-2 gap-2.5 sm:gap-3 mt-6">
+                <!-- PM 2.5 -->
+                <div
+                  class="p-3 sm:p-3.5 rounded-xl bg-[#FCFBF9] border border-[#C85A32]/30 relative overflow-hidden group hover:border-[#C85A32] transition-colors shadow-sm"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[12px] font-bold text-[#1F242E]"
+                      >PM2.5 (Fine)</span
+                    >
+                    <span
+                      id="whoPm25"
+                      class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FFF2EC] text-[#C85A32]"
+                      >16× WHO</span
+                    >
+                  </div>
+                  <div
+                    class="text-[19px] sm:text-[21px] font-heading font-bold text-[#C85A32]"
+                  >
+                    <span id="valPm25">242.8</span>
+                    <span
+                      class="text-[11px] font-sans font-normal text-charcoal-subtle"
+                      >µg/m³</span
+                    >
+                  </div>
+                  <div
+                    class="text-[11px] text-charcoal-muted mt-0.5 flex items-center justify-between"
+                  >
+                    <span>Safe standard: 15</span>
+                    <span
+                      class="w-1.5 h-1.5 rounded-full bg-[#C85A32] animate-ping"
+                    ></span>
+                  </div>
+                </div>
+
+                <!-- PM 10 -->
+                <div
+                  class="p-3 sm:p-3.5 rounded-xl bg-[#FCFBF9] border border-border-warm hover:border-[#C85A32]/40 transition-colors shadow-sm"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[12px] font-bold text-[#1F242E]"
+                      >PM10 (Coarse)</span
+                    >
+                    <span
+                      id="whoPm10"
+                      class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FFF2EC] text-[#C85A32]"
+                      >Critical</span
+                    >
+                  </div>
+                  <div
+                    class="text-[19px] sm:text-[21px] font-heading font-bold text-[#1F242E]"
+                  >
+                    <span id="valPm10">418.0</span>
+                    <span
+                      class="text-[11px] font-sans font-normal text-charcoal-subtle"
+                      >µg/m³</span
+                    >
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted block mt-0.5"
+                    >Road dust &amp; construction</span
+                  >
+                </div>
+
+                <!-- NO2 -->
+                <div
+                  class="p-3 sm:p-3.5 rounded-xl bg-[#FCFBF9] border border-border-warm hover:border-[#D67D1E]/40 transition-colors shadow-sm"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[12px] font-bold text-[#1F242E]"
+                      >NO₂ (Combustion)</span
+                    >
+                    <span
+                      class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FEF7EC] text-[#D67D1E]"
+                      >Traffic Hub</span
+                    >
+                  </div>
+                  <div
+                    class="text-[19px] sm:text-[21px] font-heading font-bold text-[#D67D1E]"
+                  >
+                    <span id="valNo2">84.5</span>
+                    <span
+                      class="text-[11px] font-sans font-normal text-charcoal-subtle"
+                      >ppb</span
+                    >
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted block mt-0.5"
+                    >Ring Rd freight plume</span
+                  >
+                </div>
+
+                <!-- O3 -->
+                <div
+                  class="p-3 sm:p-3.5 rounded-xl bg-[#FCFBF9] border border-border-warm hover:border-[#1A6B6E]/40 transition-colors shadow-sm"
+                >
+                  <div class="flex items-center justify-between mb-1">
+                    <span class="text-[12px] font-bold text-[#1F242E]"
+                      >Ozone (O₃)</span
+                    >
+                    <span
+                      class="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#E9F5F5] text-[#1A6B6E]"
+                      >Normal</span
+                    >
+                  </div>
+                  <div
+                    class="text-[19px] sm:text-[21px] font-heading font-bold text-[#1A6B6E]"
+                  >
+                    <span id="valO3">32.1</span>
+                    <span
+                      class="text-[11px] font-sans font-normal text-charcoal-subtle"
+                      >ppb</span
+                    >
+                  </div>
+                  <span class="text-[11px] text-charcoal-muted block mt-0.5"
+                    >Within CPCB ambient safety</span
+                  >
+                </div>
+              </div>
+            </div>
+
+            <!-- Bottom Micro Meteorological Strip -->
+            <div
+              class="mt-5 pt-3.5 border-t border-border-warm flex items-center justify-between text-[11px] sm:text-[12px] text-charcoal-muted"
+            >
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="material-symbols-outlined text-[#D67D1E] text-[17px]"
+                  >device_thermostat</span
+                >
+                <span id="subTemp" class="font-medium">14°C Chilled</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="material-symbols-outlined text-[#1A6B6E] text-[17px]"
+                  >air</span
+                >
+                <span id="subWind" class="font-medium">4 km/h Calm ENE</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span
+                  class="material-symbols-outlined text-[#C85A32] text-[17px]"
+                  >water_drop</span
+                >
+                <span id="subHumidity" class="font-medium"
+                  >82% Inversion Trap</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Gemini AI Smart Atmospheric Health Companion (7 cols on lg) -->
+        <div class="lg:col-span-7 flex flex-col">
+          <div
+            class="bg-white rounded-2xl lg:rounded-3xl border border-border-warm p-5 sm:p-7 shadow-folk-md flex-1 flex flex-col justify-between relative overflow-hidden"
+          >
+            <div>
+              <!-- Top Companion Header -->
+              <div
+                class="flex items-center justify-between pb-4 border-b border-border-warm"
+              >
+                <div class="flex items-center gap-3">
+                  <div
+                    class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#1A6B6E] via-[#2A8E92] to-[#C85A32] flex items-center justify-center text-white shadow-folk-sm"
+                  >
+                    <span class="material-symbols-outlined text-[22px]"
+                      >auto_awesome</span
+                    >
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <h3
+                        class="font-display font-bold text-[18px] sm:text-[19px] text-[#1F242E]"
+                      >
+                        Gemini AI Atmospheric Companion
+                      </h3>
+                      <span
+                        id="geminiModelBadge"
+                        class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#E9F5F5] text-[#1A6B6E] border border-[#1A6B6E]/30"
+                      >
+                        Gemini 1.5 Pro
+                      </span>
+                    </div>
+                    <p class="text-[12px] text-charcoal-muted">
+                      Personalized health intelligence for Dadi (Asthma) &amp;
+                      Kabir (Toddler)
+                    </p>
+                  </div>
+                </div>
+                <span
+                  id="geminiStreamStatus"
+                  class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-300"
+                >
+                  <span
+                    class="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse"
+                  ></span>
+                  Active Stream
+                </span>
+              </div>
+
+              <!-- Conversational AI Assessment Bubble in Light Card -->
+              <div
+                id="geminiChatBox"
+                class="mt-4 p-4 sm:p-5 rounded-2xl bg-[#FCFBF9] border border-border-warm space-y-3 shadow-inner max-h-96 overflow-y-auto"
+              >
+                <div
+                  class="flex items-center justify-between text-[11px] font-mono pb-2 border-b border-border-warm"
+                >
+                  <span
+                    class="flex items-center gap-1.5 text-[#C85A32] font-bold"
+                  >
+                    <span class="material-symbols-outlined text-[16px]"
+                      >warning</span
+                    >
+                    <span id="geminiHeaderLocation"
+                      >LOCALIZED INVERSION SYNOPSIS</span
+                    >
+                  </span>
+                  <span id="geminiUpdateTime" class="text-charcoal-subtle"
+                    >Updated Live</span
+                  >
+                </div>
+                <div
+                  id="geminiAdvisoryContent"
+                  class="text-[13px] sm:text-[14px] leading-relaxed text-[#1F242E] space-y-2.5"
+                >
+                  <p id="geminiSynopsisOverview">
+                    <strong class="text-[#1A6B6E] font-semibold"
+                      >Thermal Inversion Advisory:</strong
+                    >
+                    A stable cold layer at 14°C combined with calm wind (4 km/h)
+                    is trapping heavy vehicular soot from Ghazipur border and
+                    ISBT terminal near breathing height (242.8 µg/m³ PM2.5).
+                    Natural atmospheric dispersion won't initiate until
+                    <span
+                      class="font-bold text-[#C85A32] underline decoration-[#1A6B6E]"
+                      >11:30 AM</span
+                    >.
+                  </p>
+                  <div
+                    class="p-3.5 rounded-xl bg-white border border-border-warm text-[12.5px] sm:text-[13px] space-y-1.5 shadow-sm"
+                  >
+                    <div
+                      class="font-bold text-[#1F242E] flex items-center gap-1.5"
+                    >
+                      <span
+                        class="material-symbols-outlined text-[#D67D1E] text-[18px]"
+                        >medical_services</span
+                      >
+                      Priority Family Directives:
+                    </div>
+                    <ul class="list-disc pl-5 text-charcoal-muted space-y-1">
+                      <li>
+                        <strong class="text-[#1F242E]">Kabir (Toddler):</strong>
+                        Cancel outdoor playground activity today. Indoor play
+                        only with sealed windows.
+                      </li>
+                      <li>
+                        <strong class="text-[#1F242E]">Dadi (Asthma):</strong>
+                        Keep prescribed salbutamol inhaler accessible. Avoid
+                        morning balcony exposure.
+                      </li>
+                      <li>
+                        <strong class="text-[#1F242E]"
+                          >Essential Transit:</strong
+                        >
+                        Enforce fitted
+                        <span class="text-[#1A6B6E] font-bold"
+                          >N95 / FFP2 respirators</span
+                        >
+                        for any unavoidable errand before noon.
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick Action Prompt Pills -->
+              <div class="mt-4 flex flex-wrap gap-2" id="promptPills">
+                <button
+                  data-prompt="What is the safest transit advice and school route timing for Kabir today?"
+                  class="prompt-pill inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1A6B6E] bg-[#E9F5F5] hover:bg-[#D5EFEF] px-3 py-1.5 rounded-xl border border-[#1A6B6E]/30 transition-all cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[15px]"
+                    >school</span
+                  >
+                  <span>Ask about Kabir's school route</span>
+                </button>
+                <button
+                  data-prompt="What is the safe continuous wear duration of N95 respirators in this severe smog?"
+                  class="prompt-pill inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#C85A32] bg-[#FFF2EC] hover:bg-[#FEE4D7] px-3 py-1.5 rounded-xl border border-[#C85A32]/30 transition-all cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[15px]"
+                    >masks</span
+                  >
+                  <span>N95 safe continuous wear duration</span>
+                </button>
+                <button
+                  data-prompt="Where should we place Areca Palms and Snake Plants to protect Dadi with asthma?"
+                  class="prompt-pill inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#D67D1E] bg-[#FEF7EC] hover:bg-[#FCECD4] px-3 py-1.5 rounded-xl border border-[#D67D1E]/30 transition-all cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[15px]"
+                    >potted_plant</span
+                  >
+                  <span>Areca Palm placement in bedroom</span>
+                </button>
+                <button
+                  data-prompt="How do we seal apartment doors and balcony windows with low cost Indian household items?"
+                  class="prompt-pill inline-flex items-center gap-1.5 text-[12px] font-semibold text-[#1A6B6E] bg-[#E9F5F5] hover:bg-[#D5EFEF] px-3 py-1.5 rounded-xl border border-[#1A6B6E]/30 transition-all cursor-pointer"
+                >
+                  <span class="material-symbols-outlined text-[15px]"
+                    >meeting_room</span
+                  >
+                  <span>Door &amp; window sealing directives</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Interactive Input Form with Mic and Send -->
+            <div class="mt-5 pt-3.5 border-t border-border-warm">
+              <form id="geminiQueryForm" class="relative flex items-center">
+                <input
+                  class="w-full bg-[#FCFBF9] text-[#1F242E] placeholder:text-charcoal-subtle text-[13px] sm:text-[14px] rounded-xl pl-4 pr-24 py-3 border border-border-warm focus:outline-none focus:border-secondary focus:ring-1 focus:ring-secondary shadow-sm transition-all"
+                  id="geminiQueryInput"
+                  placeholder="Ask Gemini: 'Suggest safe transit times for Anand Vihar', 'How to seal doors'..."
+                  type="text"
+                />
+                <div class="absolute right-2 flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    id="btnMicPrompt"
+                    aria-label="Voice Query"
+                    class="w-8 h-8 rounded-lg flex items-center justify-center text-charcoal-muted hover:text-[#1F242E] hover:bg-[#ECE6D8] transition-colors"
+                    title="Simulate voice dictation"
+                  >
+                    <span class="material-symbols-outlined text-[19px]"
+                      >mic</span
+                    >
+                  </button>
+                  <button
+                    type="submit"
+                    id="btnSendPrompt"
+                    aria-label="Send Query"
+                    class="w-8 h-8 rounded-lg bg-[#1A6B6E] text-white flex items-center justify-center hover:bg-[#155658] active:scale-95 transition-all shadow-folk-sm font-bold"
+                  >
+                    <span class="material-symbols-outlined text-[18px]"
+                      >arrow_upward</span
+                    >
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 2: MIDDLE 3-COLUMN ACTION PLAN PROTOCOL GRID -->
+      <section class="space-y-4">
+        <div
+          class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border-warm pb-3"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-8 h-8 rounded-lg bg-[#E9F5F5] flex items-center justify-center text-[#1A6B6E] border border-[#1A6B6E]/30"
+            >
+              <span class="material-symbols-outlined text-[20px]">shield</span>
+            </div>
+            <div>
+              <h3
+                class="font-display font-bold text-lg sm:text-xl text-[#1F242E]"
+              >
+                Action Plan &amp; Protocol Directives
+              </h3>
+              <p id="actionPlanSubtitle" class="text-[12px] text-charcoal-muted">
+                Validated low-cost atmospheric intervention strategies for NCR homes
+              </p>
+            </div>
+          </div>
+          <span
+            class="text-[11px] font-mono text-[#1A6B6E] font-bold bg-[#E9F5F5] px-3 py-1 rounded-full border border-[#1A6B6E]/30 self-start sm:self-auto"
+          >
+            3 Targeted Protocols Active
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <!-- CARD 1: Transit & Commute -->
+          <div
+            class="bg-white rounded-2xl p-5 border border-[#C85A32]/30 hover:border-[#C85A32] transition-all shadow-folk-sm hover:shadow-folk-md flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-[#FFF2EC] flex items-center justify-center text-[#C85A32] group-hover:scale-105 transition-transform border border-[#C85A32]/30"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >directions_subway</span
+                  >
+                </div>
+                <span
+                  class="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#FFF2EC] text-[#C85A32] border border-[#C85A32]/30"
+                >
+                  High Priority
+                </span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-[#C85A32] font-bold uppercase tracking-wider"
+                >Commute &amp; Transit</span
+              >
+              <h4
+                id="transitCardTitle"
+                class="font-display font-bold text-[17px] text-[#1F242E] mt-1 group-hover:text-[#C85A32] transition-colors"
+              >
+                Shift Transit to Delhi Metro Blue Line
+              </h4>
+              <p id="transitCardDesc" class="text-[13px] text-charcoal-muted mt-2 leading-relaxed">
+                Bypass Anand Vihar flyover &amp; Vikas Marg diesel stagnation.
+                Board between <strong>9:45 AM – 10:30 AM</strong> after
+                temperature inversion lift. Keep Kabir indoors away from morning
+                bus stops.
+              </p>
+            </div>
+            <div
+              class="mt-4 pt-3 border-t border-border-warm flex items-center justify-between text-[11px] text-charcoal-muted"
+            >
+              <span class="flex items-center gap-1 text-[#C85A32] font-medium">
+                <span class="material-symbols-outlined text-[15px]"
+                  >verified</span
+                >
+                Recommended by CPCB
+              </span>
+              <span class="font-mono text-[#1F242E] font-bold"
+                >–65% Exposure</span
+              >
+            </div>
+          </div>
+
+          <!-- CARD 2: Indoor Air Strategy -->
+          <div
+            class="bg-white rounded-2xl p-5 border border-[#1A6B6E]/30 hover:border-[#1A6B6E] transition-all shadow-folk-sm hover:shadow-folk-md flex flex-col justify-between group"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-[#E9F5F5] flex items-center justify-center text-[#1A6B6E] group-hover:scale-105 transition-transform border border-[#1A6B6E]/30"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >home_repair_service</span
+                  >
+                </div>
+                <span
+                  class="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#E9F5F5] text-[#1A6B6E] border border-[#1A6B6E]/30"
+                >
+                  Indoor Strategy
+                </span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-[#1A6B6E] font-bold uppercase tracking-wider"
+                >Smart Air Scrubbing</span
+              >
+              <h4
+                class="font-display font-bold text-[17px] text-[#1F242E] mt-1 group-hover:text-[#1A6B6E] transition-colors"
+              >
+                Box Fan + MERV-13 DIY Filter Hack
+              </h4>
+              <div class="mt-2.5 space-y-2 text-[12.5px] text-charcoal-muted">
+                <div class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined text-[#1A6B6E] text-[16px] flex-shrink-0 mt-0.5"
+                    >check_circle</span
+                  >
+                  <span
+                    >Affix MERV-13 pleated pad to 20-inch box fan in family
+                    living room.</span
+                  >
+                </div>
+                <div class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined text-[#1A6B6E] text-[16px] flex-shrink-0 mt-0.5"
+                    >check_circle</span
+                  >
+                  <span
+                    >Damp-mop floor with Eucalyptus water; strictly ban dry
+                    straw brooms.</span
+                  >
+                </div>
+                <div class="flex items-start gap-2">
+                  <span
+                    class="material-symbols-outlined text-[#1A6B6E] text-[16px] flex-shrink-0 mt-0.5"
+                    >check_circle</span
+                  >
+                  <span
+                    >Station Areca Palm &amp; Sansevieria beside Dadi's
+                    bedside.</span
+                  >
+                </div>
+              </div>
+            </div>
+            <div
+              class="mt-4 pt-3 border-t border-border-warm flex items-center justify-between text-[11px] text-charcoal-muted"
+            >
+              <span class="flex items-center gap-1 text-[#1A6B6E] font-medium">
+                <span class="material-symbols-outlined text-[15px]">eco</span>
+                Low Cost Indian Hack
+              </span>
+              <span class="font-mono text-[#1F242E] font-bold"
+                >₹1,200 Setup</span
+              >
+            </div>
+          </div>
+
+          <!-- CARD 3: Kitchen & Smokeless Lifestyle -->
+          <div
+            class="bg-white rounded-2xl p-5 border border-[#D67D1E]/30 hover:border-[#D67D1E] transition-all shadow-folk-sm hover:shadow-folk-md flex flex-col justify-between group md:col-span-2 lg:col-span-1"
+          >
+            <div>
+              <div class="flex items-center justify-between mb-3">
+                <div
+                  class="w-10 h-10 rounded-xl bg-[#FEF7EC] flex items-center justify-center text-[#D67D1E] group-hover:scale-105 transition-transform border border-[#D67D1E]/30"
+                >
+                  <span class="material-symbols-outlined text-[22px]"
+                    >mode_fan</span
+                  >
+                </div>
+                <span
+                  class="text-[10px] font-mono uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-[#FEF7EC] text-[#D67D1E] border border-[#D67D1E]/30"
+                >
+                  Smokeless Habit
+                </span>
+              </div>
+              <span
+                class="text-[11px] font-mono text-[#D67D1E] font-bold uppercase tracking-wider"
+                >Kitchen &amp; Household</span
+              >
+              <h4
+                class="font-display font-bold text-[17px] text-[#1F242E] mt-1 group-hover:text-[#D67D1E] transition-colors"
+              >
+                Electric Aroma Diffusers Over Incense
+              </h4>
+              <p class="text-[13px] text-charcoal-muted mt-2 leading-relaxed">
+                Substitute evening agarbatti / dhoop with ultrasonic cold water
+                diffusers using pure camphor or tulsi oil. Operate high-speed
+                kitchen exhaust hoods during spice tempering (tadka).
+              </p>
+            </div>
+            <div
+              class="mt-4 pt-3 border-t border-border-warm flex items-center justify-between text-[11px] text-charcoal-muted"
+            >
+              <span class="flex items-center gap-1 text-[#D67D1E] font-medium">
+                <span class="material-symbols-outlined text-[15px]"
+                  >check_circle</span
+                >
+                Zero Particulate Release
+              </span>
+              <span class="font-mono text-[#1F242E] font-bold"
+                >Zero VOC Spike</span
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 3: BOTTOM ROW 2-COLUMN GRID (Impact Calculator & Live Sensor Network) -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- COLUMN 1: INTERACTIVE IMPACT CALCULATOR (6 cols on lg) -->
+        <div
+          class="lg:col-span-6 bg-white rounded-2xl lg:rounded-3xl p-5 sm:p-7 border border-border-warm shadow-folk-md flex flex-col justify-between"
+        >
+          <div>
+            <div
+              class="flex items-center justify-between pb-3 border-b border-border-warm mb-4"
+            >
+              <div class="flex items-center gap-2.5">
+                <span
+                  class="material-symbols-outlined text-[#1A6B6E] text-[22px]"
+                  >insights</span
+                >
+                <div>
+                  <h3 class="font-display font-bold text-[18px] text-[#1F242E]">
+                    Atmospheric Impact Calculator
+                  </h3>
+                  <p class="text-[11px] sm:text-[12px] text-charcoal-muted">
+                    Quantify pollution reduction achieved through collective
+                    family actions
+                  </p>
+                </div>
+              </div>
+              <span
+                class="text-[11px] font-mono text-[#1A6B6E] font-bold bg-[#E9F5F5] px-2.5 py-1 rounded-full border border-[#1A6B6E]/30 hidden sm:inline-block"
+              >
+                Daily Model
+              </span>
+            </div>
+
+            <!-- Strategy Tabs Toggle -->
+            <div
+              class="grid grid-cols-3 gap-1.5 p-1 bg-[#FCFBF9] rounded-xl mb-4 border border-border-warm"
+              id="impactTabs"
+            >
+              <button
+                data-strategy="metro"
+                class="tab-btn py-2 px-2 text-center rounded-lg text-[12px] font-bold bg-white text-[#1A6B6E] border border-border-warm shadow-sm transition-all cursor-pointer"
+              >
+                Metro vs Car
+              </button>
+              <button
+                data-strategy="mop"
+                class="tab-btn py-2 px-2 text-center rounded-lg text-[12px] font-semibold text-charcoal-muted hover:text-[#1F242E] hover:bg-white transition-all cursor-pointer"
+              >
+                Mop vs Broom
+              </button>
+              <button
+                data-strategy="diffuser"
+                class="tab-btn py-2 px-2 text-center rounded-lg text-[12px] font-semibold text-charcoal-muted hover:text-[#1F242E] hover:bg-white transition-all cursor-pointer"
+              >
+                Diffuser vs Smoke
+              </button>
+            </div>
+
+            <!-- Two Key Stats -->
+            <div class="grid grid-cols-2 gap-3 mb-4">
+              <div
+                class="bg-[#FCFBF9] p-4 rounded-xl border border-border-warm relative overflow-hidden shadow-sm"
+              >
+                <span
+                  class="text-[11px] font-mono text-charcoal-subtle uppercase font-semibold"
+                  >Exhaust Soot Avoided</span
+                >
+                <div
+                  id="calcSoot"
+                  class="text-[26px] sm:text-[30px] font-heading font-extrabold text-[#1A6B6E] mt-1 tracking-tight"
+                >
+                  –142g
+                </div>
+                <span
+                  id="calcSootDesc"
+                  class="text-[11px] text-charcoal-muted leading-tight block mt-1"
+                >
+                  Kept off local Anand Vihar colony air
+                </span>
+              </div>
+              <div
+                class="bg-[#FCFBF9] p-4 rounded-xl border border-border-warm relative overflow-hidden shadow-sm"
+              >
+                <span
+                  class="text-[11px] font-mono text-charcoal-subtle uppercase font-semibold"
+                  >Family Lung Burden Cut</span
+                >
+                <div
+                  id="calcLung"
+                  class="text-[26px] sm:text-[30px] font-heading font-extrabold text-[#C85A32] mt-1 tracking-tight"
+                >
+                  –46%
+                </div>
+                <span
+                  id="calcLungDesc"
+                  class="text-[11px] text-charcoal-muted leading-tight block mt-1"
+                >
+                  For Kabir &amp; Dadi's bronchial airways
+                </span>
+              </div>
+            </div>
+
+            <!-- Progress Meter -->
+            <div
+              class="p-3.5 rounded-xl bg-[#FCFBF9] border border-border-warm space-y-2"
+            >
+              <div class="flex justify-between items-center text-[12px]">
+                <span
+                  class="text-charcoal-muted flex items-center gap-1.5 font-medium"
+                >
+                  <span
+                    class="material-symbols-outlined text-[#1A6B6E] text-[16px]"
+                    >shield</span
+                  >
+                  Estimated Micro-Inhalation Shield
+                </span>
+                <span
+                  id="calcShieldText"
+                  class="font-mono font-bold text-[#1A6B6E] text-[13px]"
+                  >58% Shield Active</span
+                >
+              </div>
+              <div
+                class="w-full h-2.5 bg-[#ECE6D8] rounded-full overflow-hidden p-0.5 border border-border-warm"
+              >
+                <div
+                  id="calcShieldBar"
+                  class="h-full bg-gradient-to-r from-[#1A6B6E] to-[#C85A32] rounded-full transition-all duration-500"
+                  style="width: 58%"
+                ></div>
+              </div>
+              <div
+                class="flex justify-between text-[10px] font-mono text-charcoal-subtle"
+              >
+                <span>Baseline Exposure</span>
+                <span>Protected Threshold (WHO Phase 1)</span>
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="mt-4 pt-3 border-t border-border-warm text-[11px] text-charcoal-muted flex items-center justify-between"
+          >
+            <span id="calcFooterNote"
+              >Based on CPCB emission calculation factors for Delhi NCR</span
+            >
+            <button
+              id="btnMethodology"
+              class="text-[#1A6B6E] hover:underline font-bold inline-flex items-center gap-0.5"
+            >
+              Full Methodology
+              <span class="material-symbols-outlined text-[13px]"
+                >north_east</span
+              >
+            </button>
+          </div>
+        </div>
+
+        <!-- COLUMN 2: LIVE NCR SENSOR NETWORK & COMMUNITY BROADCAST (6 cols on lg) -->
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <!-- Live NCR Sensor Network -->
+          <div
+            class="bg-white rounded-2xl lg:rounded-3xl p-5 sm:p-6 border border-border-warm shadow-folk-md flex-1 flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="flex items-center justify-between pb-3 border-b border-border-warm mb-3"
+              >
+                <div class="flex items-center gap-2">
+                  <span
+                    class="material-symbols-outlined text-[#C85A32] text-[20px]"
+                    >sensors</span
+                  >
+                  <h3 id="sensorNetworkHeaderTitle" class="font-display font-bold text-[17px] text-[#1F242E]">
+                    Live NCR Sensor Network
+                  </h3>
+                </div>
+                <span
+                  id="sensorCountBadge"
+                  class="text-[11px] font-mono text-charcoal-subtle font-semibold"
+                  >4 Strategic Monitors</span
+                >
+              </div>
+
+              <div
+                id="sensorNetworkList"
+                class="divide-y divide-border-warm rounded-xl overflow-hidden border border-border-warm bg-[#FCFBF9]"
+              >
+                <!-- Station items populated dynamically -->
+              </div>
+            </div>
+
+            <!-- 1-Click WhatsApp Community Broadcast Card -->
+            <div
+              class="mt-4 p-4 rounded-xl bg-gradient-to-r from-[#FFF2EC] to-white border border-[#C85A32]/30 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-sm"
+            >
+              <div class="space-y-1 text-center sm:text-left">
+                <div
+                  class="flex items-center justify-center sm:justify-start gap-1.5 text-[#C85A32] text-[12px] font-bold font-mono"
+                >
+                  <span class="material-symbols-outlined text-[17px]"
+                    >campaign</span
+                  >
+                  <span>1-CLICK COMMUNITY RWA ALERT</span>
+                </div>
+                <p class="text-[12px] text-charcoal-muted max-w-sm">
+                  Share verified VayuMitra health advisory to your society
+                  WhatsApp group.
+                </p>
+              </div>
+              <button
+                id="btnBroadcastAlert"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-[#C85A32] hover:bg-[#B34B26] text-white text-[13px] font-bold shadow-folk-sm active:scale-95 transition-all flex-shrink-0 cursor-pointer"
+              >
+                <span class="material-symbols-outlined text-[18px]">share</span>
+                <span>Broadcast Alert</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- MOBILE BOTTOM TAB NAVIGATION -->
+    <nav
+      class="lg:hidden sticky bottom-0 inset-x-0 z-50 bg-[#FAF7F2]/95 backdrop-blur-xl border-t border-border-warm pb-safe"
+    >
+      <div class="flex justify-around items-center h-16 max-w-md mx-auto px-4">
+        <a
+          class="flex flex-col items-center justify-center gap-1 text-[#1A6B6E] font-bold"
+          href="#"
+        >
+          <span class="material-symbols-outlined text-[20px]">air</span>
+          <span class="text-[11px] font-sans">Home</span>
+        </a>
+        <a
+          class="flex flex-col items-center justify-center gap-1 text-charcoal-muted hover:text-[#1F242E] transition-colors"
+          href="#geminiChatBox"
+        >
+          <span class="material-symbols-outlined text-[20px]"
+            >auto_awesome</span
+          >
+          <span class="text-[11px] font-sans">AI Plan</span>
+        </a>
+        <a
+          class="flex flex-col items-center justify-center gap-1 text-charcoal-muted hover:text-[#1F242E] transition-colors"
+          href="#impactTabs"
+        >
+          <span class="material-symbols-outlined text-[20px]">insights</span>
+          <span class="text-[11px] font-sans">Impact</span>
+        </a>
+        <a
+          class="flex flex-col items-center justify-center gap-1 text-charcoal-muted hover:text-[#1F242E] transition-colors"
+          href="#sensorNetworkList"
+        >
+          <span class="material-symbols-outlined text-[20px]">sensors</span>
+          <span class="text-[11px] font-sans">Stations</span>
+        </a>
+      </div>
+    </nav>
+
+    <!-- DESKTOP FOOTER -->
+    <footer
+      class="mt-8 border-t border-border-warm bg-[#F5F0E6] py-6 text-center text-charcoal-muted text-[12px]"
+    >
+      <div
+        class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-3"
+      >
+        <div class="flex items-center gap-2">
+          <span class="font-display font-bold text-[#1F242E] text-[15px]"
+            >VayuMitra</span
+          >
+          <span>— Indian Cyber-Folk Atmospheric Protection Suite</span>
+        </div>
+        <div class="flex items-center gap-4 text-[11px] font-mono">
+          <span>CPCB &amp; data.gov.in Real-Time Synchronized</span>
+          <span>•</span>
+          <span>GRAP Stage-IV Operational</span>
+          <span>•</span>
+          <span class="text-[#1A6B6E] font-bold"
+            >National Clean Air Programme</span
+          >
+        </div>
+      </div>
+    </footer>
+
+    <!-- CUSTOM LOCATION SELECTOR MODAL -->
+    <div
+      id="customLocationModal"
+      class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm hidden"
+    >
+      <div
+        class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 border border-border-warm shadow-2xl relative space-y-5 animate-in fade-in zoom-in duration-200"
+      >
+        <div
+          class="flex items-center justify-between pb-3 border-b border-border-warm"
+        >
+          <div class="flex items-center gap-2.5">
+            <div
+              class="w-9 h-9 rounded-xl bg-[#E9F5F5] flex items-center justify-center text-[#1A6B6E]"
+            >
+              <span class="material-symbols-outlined text-[22px]"
+                >location_searching</span
+              >
+            </div>
+            <div>
+              <h3 class="font-display font-bold text-[18px] text-[#1F242E]">
+                Custom Air Monitoring Location
+              </h3>
+              <p class="text-[11px] text-charcoal-muted">
+                Target any Indian city, district, or GPS coordinate pair
+              </p>
+            </div>
+          </div>
+          <button
+            id="btnCloseLocationModal"
+            class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-[#FAF7F2] text-charcoal-subtle cursor-pointer"
+          >
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+
+        <form id="customLocationForm" class="space-y-4">
+          <!-- Location / Coordinates Input -->
+          <div>
+            <label
+              class="text-[12px] font-bold text-[#1F242E] flex items-center justify-between mb-1.5"
+            >
+              <span>Coordinates or City Name</span>
+              <span class="text-[10px] font-mono text-charcoal-muted"
+                >lat, lon or lon, lat or City</span
+              >
+            </label>
+            <div class="relative">
+              <input
+                type="text"
+                id="inputCustomLocation"
+                placeholder="e.g. 28.5355, 77.3910 or 'Gurugram' or 'Rohini'"
+                class="w-full text-[13px] bg-[#FCFBF9] border border-border-warm rounded-xl px-3.5 py-3 pr-10 focus:border-[#1A6B6E] focus:ring-1 focus:ring-[#1A6B6E] outline-none transition-all"
+              />
+              <span
+                class="material-symbols-outlined absolute right-3 top-3 text-charcoal-subtle pointer-events-none text-[20px]"
+              >
+                travel_explore
+              </span>
+            </div>
+            <p class="text-[11px] text-charcoal-muted mt-1 leading-normal">
+              Queries Open-Meteo (Free zero-key live stream), WAQI (CPCB stations), and data.gov.in.
+            </p>
+          </div>
+
+          <!-- Monitoring Radius Selection -->
+          <div>
+            <label class="text-[12px] font-bold text-[#1F242E] mb-1.5 block">
+              Search Radius (Meters)
+            </label>
+            <select
+              id="selectRadius"
+              class="w-full text-[13px] bg-[#FCFBF9] border border-border-warm rounded-xl px-3.5 py-2.5 focus:border-[#1A6B6E] focus:ring-1 focus:ring-[#1A6B6E] outline-none transition-all cursor-pointer"
+            >
+              <option value="5000">
+                5,000 meters (5 km Immediate Vicinity)
+              </option>
+              <option value="12000" selected>
+                12,000 meters (12 km Standard District Radius)
+              </option>
+              <option value="20000">
+                20,000 meters (20 km Regional Urban Belt)
+              </option>
+              <option value="25000">
+                25,000 meters (25 km Maximum Radius)
+              </option>
+            </select>
+          </div>
+
+          <!-- Quick Strategic Hotspots Chips -->
+          <div>
+            <label
+              class="text-[11px] font-mono uppercase font-bold text-charcoal-subtle mb-1.5 block"
+            >
+              Quick Strategic Indian Hotspots
+            </label>
+            <div class="flex flex-wrap gap-1.5" id="quickHotspots">
+              <button
+                type="button"
+                data-coords="28.6508, 77.3152"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Anand Vihar, Delhi
+              </button>
+              <button
+                type="button"
+                data-coords="19.0657, 72.8687"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Mumbai BKC
+              </button>
+              <button
+                type="button"
+                data-coords="12.9166, 77.6101"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Bengaluru BTM
+              </button>
+              <button
+                type="button"
+                data-coords="18.5314, 73.8446"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Pune Shivaji Nagar
+              </button>
+              <button
+                type="button"
+                data-coords="22.5280, 88.3650"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Kolkata Ballygunge
+              </button>
+              <button
+                type="button"
+                data-coords="17.4563, 78.4439"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Hyderabad
+              </button>
+              <button
+                type="button"
+                data-coords="13.0033, 80.2014"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Chennai
+              </button>
+              <button
+                type="button"
+                data-coords="26.9016, 75.8267"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Jaipur
+              </button>
+              <button
+                type="button"
+                data-coords="26.8467, 80.9462"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Lucknow
+              </button>
+              <button
+                type="button"
+                data-coords="25.6200, 85.1600"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Patna
+              </button>
+              <button
+                type="button"
+                data-coords="22.9980, 72.6020"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Ahmedabad
+              </button>
+              <button
+                type="button"
+                data-coords="30.7333, 76.7794"
+                class="hotspot-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#FAF7F2] hover:bg-[#E9F5F5] hover:text-[#1A6B6E] border border-border-warm transition-all cursor-pointer"
+              >
+                Chandigarh
+              </button>
+            </div>
+          </div>
+
+          <!-- Action Buttons -->
+          <div
+            class="pt-2 flex items-center justify-between gap-3 border-t border-border-warm"
+          >
+            <button
+              type="button"
+              id="btnModalGps"
+              class="px-3.5 py-2 rounded-xl bg-[#FAF7F2] hover:bg-[#ECE6D8] border border-border-warm text-[#1F242E] text-[12px] font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            >
+              <span class="material-symbols-outlined text-[16px] text-[#1A6B6E]"
+                >my_location</span
+              >
+              <span>Detect GPS</span>
+            </button>
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                id="btnCancelLocationModal"
+                class="px-3.5 py-2 rounded-xl text-charcoal-muted hover:text-[#1F242E] text-[12px] font-semibold cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                id="btnSubmitCustomLocation"
+                class="px-5 py-2.5 rounded-xl bg-[#1A6B6E] hover:bg-[#155658] text-white text-[12px] font-bold shadow-folk-sm active:scale-95 transition-all cursor-pointer flex items-center gap-1.5"
+              >
+                <span class="material-symbols-outlined text-[16px]"
+                  >search</span
+                >
+                <span>Fetch Telemetry</span>
+              </button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION CONTAINER -->
+    <div
+      id="toast"
+      class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none"
+    >
+      <div
+        class="flex items-center gap-2.5 px-4 py-3 rounded-2xl bg-[#1F242E] text-white text-[13px] shadow-folk-lg border border-white/10"
+      >
+        <span
+          id="toastIcon"
+          class="material-symbols-outlined text-emerald-400 text-[18px]"
+          >check_circle</span
+        >
+        <span id="toastMessage">Success</span>
+      </div>
+    </div>
+
+    <!-- APPLICATION JAVASCRIPT LOGIC -->
+    <script src="app.js"></script>
+  </body>
+</html>

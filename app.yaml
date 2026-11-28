@@ -1,0 +1,8 @@
+runtime: python311
+instance_class: F1
+
+entrypoint: python server.py
+
+env_variables:
+  HOST: "0.0.0.0"
+  PORT: "8080"
