@@ -2,41 +2,36 @@ import os
 import sys
 import json
 import io
+import importlib.util
 import urllib.parse
 import traceback
 from email.message import Message
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler
 
-# Add current directory (api/) and root directory to sys.path
 CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
-if CURRENT_DIR not in sys.path:
-    sys.path.insert(0, CURRENT_DIR)
 
-ROOT_DIR = os.path.dirname(CURRENT_DIR)
-if ROOT_DIR not in sys.path:
-    sys.path.append(ROOT_DIR)
+_BACKEND = None
 
-try:
-    from server import (
-        get_live_or_fallback_air_data,
-        parse_coordinates,
-        clean_city_name,
-        call_gemini_advisory,
-        STRATEGIC_STATIONS,
-        DEFAULT_PORT,
-        CACHE
-    )
-except ImportError:
-    from .server import (
-        get_live_or_fallback_air_data,
-        parse_coordinates,
-        clean_city_name,
-        call_gemini_advisory,
-        STRATEGIC_STATIONS,
-        DEFAULT_PORT,
-        CACHE
-    )
+
+def _load_backend():
+    global _BACKEND
+    if _BACKEND is None:
+        module_name = "_vayumitra_api_backend"
+        module_path = os.path.join(CURRENT_DIR, "server.py")
+        spec = importlib.util.spec_from_file_location(module_name, module_path)
+        if spec is None or spec.loader is None:
+            raise ImportError(f"Unable to load API backend from {module_path}")
+
+        backend = importlib.util.module_from_spec(spec)
+        sys.modules[module_name] = backend
+        try:
+            spec.loader.exec_module(backend)
+        except Exception:
+            sys.modules.pop(module_name, None)
+            raise
+        _BACKEND = backend
+    return _BACKEND
 
 class handler(BaseHTTPRequestHandler):
     """
@@ -166,6 +161,7 @@ class handler(BaseHTTPRequestHandler):
             })
 
     def handle_air_quality(self, query):
+        backend = _load_backend()
         lat_str = query.get("lat", [None])[0]
         lon_str = query.get("lon", [None])[0]
         city_param = query.get("city", [None])[0]
@@ -181,17 +177,18 @@ class handler(BaseHTTPRequestHandler):
 
         custom_city = None
         if city_param:
-            custom_city = clean_city_name(city_param)
+            custom_city = backend.clean_city_name(city_param)
         elif query_loc and not any(char.isdigit() for char in query_loc):
-            custom_city = clean_city_name(query_loc)
+            custom_city = backend.clean_city_name(query_loc)
         elif coord_str and not any(char.isdigit() for char in coord_str):
-            custom_city = clean_city_name(coord_str)
+            custom_city = backend.clean_city_name(coord_str)
 
-        lat, lon = parse_coordinates(coord_str, lat_str, lon_str)
-        data = get_live_or_fallback_air_data(lat, lon, radius=radius, preferred_station=station_id, custom_city=custom_city)
+        lat, lon = backend.parse_coordinates(coord_str, lat_str, lon_str)
+        data = backend.get_live_or_fallback_air_data(lat, lon, radius=radius, preferred_station=station_id, custom_city=custom_city)
         self.send_json_response(200, data)
 
     def handle_stations(self, query):
+        backend = _load_backend()
         lat_str = query.get("lat", [None])[0]
         lon_str = query.get("lon", [None])[0]
         coord_str = query.get("coordinates", [None])[0] or query.get("city", [None])[0] or query.get("location", [None])[0]
@@ -202,23 +199,24 @@ class handler(BaseHTTPRequestHandler):
         except Exception:
             radius = 12000
 
-        lat, lon = parse_coordinates(coord_str, lat_str, lon_str)
-        data = get_live_or_fallback_air_data(lat, lon, radius=radius)
+        lat, lon = backend.parse_coordinates(coord_str, lat_str, lon_str)
+        data = backend.get_live_or_fallback_air_data(lat, lon, radius=radius)
         self.send_json_response(200, {
             "status": "success",
             "stations": data.get("nearby_stations", []),
-            "strategic_presets": list(STRATEGIC_STATIONS.values())
+            "strategic_presets": list(backend.STRATEGIC_STATIONS.values())
         })
 
     def handle_gemini_advisory(self, body):
+        backend = _load_backend()
         prompt = body.get("prompt", "What precautions should we take today?")
         air_context = body.get("air_context", {})
         if not air_context:
             lat = body.get("lat", 28.6508)
             lon = body.get("lon", 77.3152)
-            air_context = get_live_or_fallback_air_data(lat, lon)
+            air_context = backend.get_live_or_fallback_air_data(lat, lon)
 
-        advisory_result = call_gemini_advisory(prompt, air_context)
+        advisory_result = backend.call_gemini_advisory(prompt, air_context)
         self.send_json_response(200, advisory_result)
 
     def handle_health(self):
@@ -238,6 +236,7 @@ class handler(BaseHTTPRequestHandler):
         })
 
     def handle_get_config(self):
+        backend = _load_backend()
         datagov_key = os.environ.get("DATA_GOV_IN_API_KEY", "").strip()
         waqi_key = os.environ.get("WAQI_TOKEN", "").strip() or os.environ.get("WAQI_API_KEY", "").strip()
         gemini_key = os.environ.get("GEMINI_API_KEY", "").strip()
@@ -258,10 +257,11 @@ class handler(BaseHTTPRequestHandler):
             "datagovin_key_masked": mask_key(datagov_key),
             "gemini_key_configured": bool(gemini_key),
             "gemini_key_masked": mask_key(gemini_key),
-            "port": DEFAULT_PORT
+            "port": backend.DEFAULT_PORT
         })
 
     def handle_post_config(self, body):
+        backend = _load_backend()
         datagov_key = body.get("data_gov_in_api_key")
         waqi_token = body.get("waqi_token")
         gemini_key = body.get("gemini_api_key")
@@ -273,7 +273,7 @@ class handler(BaseHTTPRequestHandler):
         if gemini_key is not None:
             os.environ["GEMINI_API_KEY"] = gemini_key.strip()
 
-        CACHE.clear()
+        backend.CACHE.clear()
 
         self.send_json_response(200, {
             "status": "success",
@@ -316,7 +316,7 @@ def application(environ, start_response):
     response_status = [200]
     response_headers = []
 
-    def send_response(status, message=None):
+    def send_response(status):
         response_status[0] = status
 
     def send_header(name, value):
