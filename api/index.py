@@ -5,20 +5,35 @@ import urllib.parse
 import traceback
 from http.server import BaseHTTPRequestHandler
 
-# Ensure root directory is on the path so server.py can be imported
-ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-if ROOT_DIR not in sys.path:
-    sys.path.insert(0, ROOT_DIR)
+# Add current directory (api/) and root directory to sys.path
+CURRENT_DIR = os.path.dirname(os.path.abspath(__file__))
+if CURRENT_DIR not in sys.path:
+    sys.path.insert(0, CURRENT_DIR)
 
-from server import (
-    get_live_or_fallback_air_data,
-    parse_coordinates,
-    clean_city_name,
-    call_gemini_advisory,
-    STRATEGIC_STATIONS,
-    DEFAULT_PORT,
-    CACHE
-)
+ROOT_DIR = os.path.dirname(CURRENT_DIR)
+if ROOT_DIR not in sys.path:
+    sys.path.append(ROOT_DIR)
+
+try:
+    from server import (
+        get_live_or_fallback_air_data,
+        parse_coordinates,
+        clean_city_name,
+        call_gemini_advisory,
+        STRATEGIC_STATIONS,
+        DEFAULT_PORT,
+        CACHE
+    )
+except ImportError:
+    from .server import (
+        get_live_or_fallback_air_data,
+        parse_coordinates,
+        clean_city_name,
+        call_gemini_advisory,
+        STRATEGIC_STATIONS,
+        DEFAULT_PORT,
+        CACHE
+    )
 
 class handler(BaseHTTPRequestHandler):
     """
